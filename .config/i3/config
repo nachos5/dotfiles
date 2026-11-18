@@ -31,6 +31,7 @@ for_window [class="^yazi-float$"] floating enable, sticky enable, resize set 80 
 for_window [class="^toolbox-float$"] floating enable, sticky enable, resize set 80 ppt 80 ppt, move position center
 for_window [class="^agent-notes-float$"] floating enable, sticky enable, resize set 80 ppt 80 ppt, move position center
 for_window [class="^skills-float$"] floating enable, sticky enable, resize set 80 ppt 80 ppt, move position center
+for_window [class="^prompts-float$"] floating enable, sticky enable, resize set 80 ppt 80 ppt, move position center
 for_window [class="^staryu-neovim$"] floating enable, resize set 80 ppt 80 ppt, move position center
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
@@ -53,6 +54,7 @@ bindsym $mod+y exec --no-startup-id ~/utils/scripts/float_toggle.sh yazi-float ~
 bindsym $mod+t exec --no-startup-id ~/utils/scripts/toolbox_toggle.sh
 bindsym $mod+n exec --no-startup-id ~/utils/scripts/float_toggle.sh agent-notes-float ~/utils/scripts/agent_notes.sh
 bindsym $mod+g exec --no-startup-id ~/utils/scripts/float_toggle.sh skills-float ~/github/dotfiles-private/llm/skills_picker.sh
+bindsym $mod+Shift+g exec --no-startup-id ~/utils/scripts/float_toggle.sh prompts-float ~/github/dotfiles-private/llm/prompts_picker.sh
 
 # kill focused window
 # bindsym $mod+space exec "/home/theprimeagen/dotfiles/awesome-streamerrc/ThePrimeagen/tmux2"
