@@ -11,6 +11,14 @@ prepend_keymap = [
     "g",
     "o",
   ], run = "shell --orphan -- nemo .", desc = "Open current folder in Nemo", for = "linux"},
+  {on = [
+    "g",
+    "x",
+  ], run = "shell -- open -a Dropover -- %s", desc = "Drag files out via Dropover", for = "macos"},
+  {on = [
+    "g",
+    "x",
+  ], run = "shell -- dragon --all --and-exit --on-top %s", desc = "Drag files out via dragon", for = "linux"},
   {on = "<C-p>", run = "shell --block -- mpv --no-video -- %h", desc = "Play audio"},
   {on = [
     "c",
