@@ -71,6 +71,11 @@ require("lazy").setup({
   -- tests/debug
   require("plugins/nvim-dap"),
 
+  -- Local worktree picker and Diffview review integration.
+  vim.fn.isdirectory(vim.fn.expand("~/.local/share/work/plugin")) == 1
+      and { dir = vim.fn.expand("~/.local/share/work"), name = "local-work", lazy = false }
+    or {},
+
   -- git
   require("plugins/vim-fugitive"),
   require("plugins/gitsigns"),
