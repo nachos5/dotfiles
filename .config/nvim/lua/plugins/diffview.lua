@@ -5,7 +5,6 @@ return {
     { "<leader>vo", ":DiffviewOpen<CR>", desc = "Open Diffview" },
     { "<leader>vc", ":DiffviewClose<CR>", desc = "Close Diffview" },
     { "<leader>vh", ":DiffviewFileHistory %<CR>", desc = "Current file history" },
-    { "<leader>vm", ":DiffviewOpen origin/master...HEAD<CR>", desc = "Diff against master" },
     {
       "<leader>vM",
       function()

@@ -73,7 +73,12 @@ require("lazy").setup({
 
   -- Local worktree picker and Diffview review integration.
   vim.fn.isdirectory(vim.fn.expand("~/.local/share/work/plugin")) == 1
-      and { dir = vim.fn.expand("~/.local/share/work"), name = "local-work", lazy = false }
+      and {
+        dir = vim.fn.expand("~/.local/share/work"),
+        name = "local-work",
+        lazy = false,
+        keys = { { "<leader>vm", "<cmd>WorkToggle<cr>", desc = "Toggle Work review" } },
+      }
     or {},
 
   -- git
