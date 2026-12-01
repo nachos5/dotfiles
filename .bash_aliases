@@ -208,6 +208,12 @@ alias tf='terraform'
 # utils
 alias xc="xclip -sel clip"
 
+tmuxcopy() {
+    local target
+    target=$(tmux display-message -p -t "${TMUX_PANE:?Run tmuxcopy inside tmux}" '#{session_name}:#{window_index}.#{pane_index}') || return
+    printf '%s' "$target" | xclip -selection clipboard
+}
+
 # aliases grep
 function ag() {
     local search_term="$1"
