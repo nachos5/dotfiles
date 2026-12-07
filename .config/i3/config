@@ -103,7 +103,7 @@ bindsym $mod+v split v
 bindsym $mod+f fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
-bindsym $mod+s layout stacking
+bindsym Mod4+s layout stacking
 bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
 
@@ -111,7 +111,7 @@ bindsym $mod+e layout toggle split
 bindsym $mod+Shift+space floating toggle
 
 # toggle sticky (follow across all workspaces)
-bindsym $mod+Shift+s sticky toggle
+bindsym Mod4+Shift+s sticky toggle
 
 # focus the parent container
 bindsym $mod+a focus parent
