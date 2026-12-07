@@ -265,5 +265,8 @@ function dns_records() {
 # env
 alias da='direnv allow'
 
+# Claude Code
+alias claude-personal='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" command claude'
+
 # godot
 alias gvim='nvim --listen ~/.cache/nvim/godot.pipe .'
