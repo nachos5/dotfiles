@@ -35,9 +35,6 @@ require("lazy").setup({
   "gruvbox-community/gruvbox",
   require("plugins/tokyonight"),
 
-  -- env, project management etc.
-  require("plugins/neoscopes/neoscopes"),
-
   -- various / utils / uncategorized
   require("plugins/tabout"),
 

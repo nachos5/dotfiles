@@ -8,16 +8,14 @@ return {
     "LinArcX/telescope-env.nvim",
   },
   keys = function()
+    local search_root = require("plugins/telescope/search_root")
+
     local function live_grep()
-      require("plugins/telescope/custom_rg")({
-        search_dirs = require("plugins/neoscopes/utils").get_scope_dirs(),
-      })
+      require("plugins/telescope/custom_rg")({ cwd = search_root() })
     end
 
     local function find_files()
-      require("telescope.builtin").find_files({
-        search_dirs = require("plugins/neoscopes/utils").get_scope_dirs(),
-      })
+      require("telescope.builtin").find_files({ cwd = search_root() })
     end
 
     return {
@@ -27,7 +25,13 @@ return {
       { "<leader>tee", "<cmd>Telescope env<CR>", desc = "Telescope env vars" },
       -- file and buffer stuff
       { "<leader>ff", find_files, desc = "Find files" },
-      { "<leader>gff", "<cmd>Telescope find_files no_ignore=true<CR>", desc = "Find all files" },
+      {
+        "<leader>gff",
+        function()
+          require("telescope.builtin").find_files({ cwd = search_root(), no_ignore = true })
+        end,
+        desc = "Find all files",
+      },
       { "<leader>fg", live_grep, desc = "Live grep" },
       { "<leader>fb", "<cmd>Telescope buffers sort_mru=true<CR>", desc = "Find buffers" },
       { "<leader>fr", "<cmd>Telescope resume<CR>", desc = "Resume last picker" },
@@ -43,9 +47,7 @@ return {
             return
           end
 
-          require("telescope.builtin").live_grep({
-            default_text = text,
-          })
+          require("plugins/telescope/custom_rg")({ cwd = search_root(), default_text = text })
         end,
         mode = "v",
         desc = "Grep selected text",
@@ -134,7 +136,6 @@ return {
       defaults = {
         path_display = { "smart" },
         file_ignore_patterns = {
-          ".git/",
           "node_modules",
         },
         mappings = {
@@ -145,12 +146,17 @@ return {
         },
       },
       pickers = {
+        -- Telescope appends flags to these tables, so build a new one per call.
+        -- `--hidden` alone would also list and search everything under `.git/`.
         find_files = {
           hidden = true,
+          find_command = function()
+            return { "rg", "--files", "--color=never", "--glob=!.git" }
+          end,
         },
         live_grep = {
-          additional_args = function(opts)
-            return { "--hidden" }
+          additional_args = function()
+            return { "--hidden", "--glob=!.git" }
           end,
         },
         buffers = {

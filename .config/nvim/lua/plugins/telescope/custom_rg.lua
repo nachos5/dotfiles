@@ -65,20 +65,14 @@ local custom_rg = function(opts)
           "--column",
           "--smart-case",
           "--hidden",
+          "--glob=!.git",
           -- Uncomment when gitignore from parent directories should not be respected.
           -- Useful when searcing in .venv folder etc.
           "--no-ignore-parent",
         },
       })
 
-      -- Add search_dirs if provided
-      if opts.search_dirs and #opts.search_dirs > 0 then
-        for _, path in ipairs(opts.search_dirs) do
-          table.insert(final_prompt, path)
-        end
-      else
-        table.insert(final_prompt, opts.cwd)
-      end
+      table.insert(final_prompt, opts.cwd)
 
       -- print(require("utils").dump(final_prompt))
       --

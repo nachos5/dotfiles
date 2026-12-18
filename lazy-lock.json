@@ -123,10 +123,6 @@
     "branch": "main",
     "commit": "46aa467dca16cf3dfe27098042402066d2ae242d"
   },
-  "neoscopes": {
-    "branch": "main",
-    "commit": "d9655aa272f22378c1cfccce2a4e9d53f986e414"
-  },
   "none-ls.nvim": {
     "branch": "main",
     "commit": "df7be04d6de5781cc5546168aedbae854987f495"
