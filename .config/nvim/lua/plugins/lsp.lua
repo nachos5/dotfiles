@@ -96,7 +96,7 @@ return {
         python = {
           analysis = {
             autoSearchPaths = true,
-            diagnosticMode = require("env").config.PYRIGHT_OPEN_FILES_ONLY and "openFilesOnly" or "workspace",
+            diagnosticMode = require("env").config.PYRIGHT_WORKSPACE_DIAGNOSTICS and "workspace" or "openFilesOnly",
             useLibraryCodeForTypes = true,
             typeCheckingMode = "off",
           },
