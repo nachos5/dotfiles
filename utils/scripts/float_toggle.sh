@@ -23,7 +23,8 @@ find_window() {
 read -r window_id workspace <<< "$(find_window)"
 if [[ -n "$window_id" ]]; then
     if [[ "$workspace" == "__i3_scratch" ]]; then
-        i3-msg "[con_id=$window_id] scratchpad show" > /dev/null
+        # i3 keeps the old pixel size, so fit the window to the current monitor.
+        i3-msg "[con_id=$window_id] scratchpad show, resize set 80 ppt 80 ppt, move position center" > /dev/null
     else
         i3-msg "[con_id=$window_id] move scratchpad" > /dev/null
     fi
