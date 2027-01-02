@@ -88,9 +88,11 @@ alias git_unpushed='git log --oneline origin/main..main'
 alias git_cleanup_local='~/utils/scripts/git_cleanup_local.sh'
 
 # docker
-alias dockerstop='docker stop $(docker ps -a -q)'
+# dockerstop and dockerprune skip the "media" compose project (Jellyfin etc. in ~/media): once
+# stopped or removed, its containers don't come back after a reboot.
+alias dockerstop='docker ps -aq | grep -vxFf <(docker ps -aq --filter label=com.docker.compose.project=media) | xargs -r docker stop'
 alias dockerrm='docker rm $(docker ps -a -q)'
-alias dockerprune='docker container prune -f && docker image prune -f && docker system prune -f'
+alias dockerprune='docker container prune -f --filter label!=com.docker.compose.project=media && docker network prune -f --filter label!=com.docker.compose.project=media && docker image prune -f && docker builder prune -f'
 alias composeup='docker compose -f compose-local.yml up --build'
 alias composedown='docker compose -f compose-local.yml down'
 
